@@ -20,7 +20,6 @@ namespace EmployeeOnboarding.API.Controllers
         private readonly AuthHelper _authHelper;
         private readonly ILogger<AuthController> _logger;
         private readonly IEmailService _emailService;
-        private readonly IConfiguration _configuration;
 
         public AuthController(
             IUserRepository userRepository, 
@@ -28,8 +27,7 @@ namespace EmployeeOnboarding.API.Controllers
             ITaskRepository taskRepository, 
             AuthHelper authHelper, 
             ILogger<AuthController> logger,
-            IEmailService emailService,
-            IConfiguration configuration)
+            IEmailService emailService)
         {
             _userRepository = userRepository;
             _employeeRepository = employeeRepository;
@@ -37,7 +35,6 @@ namespace EmployeeOnboarding.API.Controllers
             _authHelper = authHelper;
             _logger = logger;
             _emailService = emailService;
-            _configuration = configuration;
         }
 
         // Simple endpoint to check if backend is up and running
@@ -493,12 +490,8 @@ namespace EmployeeOnboarding.API.Controllers
                 var employee = await _employeeRepository.GetByUserIdAsync(user.Id);
                 string name = employee != null ? $"{employee.FirstName} {employee.LastName}" : user.Username;
                 
-                // Create reset URL for the email
-                var baseUrl = _configuration["EmailSettings:BaseUrl"] ?? "http://localhost:5173";
-                string resetUrl = $"{baseUrl.TrimEnd('/')}/reset-password?token={token}";
-                
                 // Send the password reset email
-                await _emailService.SendPasswordResetEmailAsync(user.Email, name, resetUrl);
+                await _emailService.SendPasswordResetEmailAsync(user.Email, name, token);
                 
                 _logger.LogInformation($"Password reset email sent to {user.Email}");
                 
