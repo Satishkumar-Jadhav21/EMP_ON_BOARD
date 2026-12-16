@@ -1,0 +1,38 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# .NET build output and local tooling
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Node dependencies and build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local runtime data and generated files
+backend/Uploads/*
+!backend/Uploads/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+*.ini
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+

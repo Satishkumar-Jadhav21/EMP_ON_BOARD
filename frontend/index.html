@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/EMP-Logo (1).png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OnBoardingPro</title>
+    <!-- Bootstrap Icons only (no Bootstrap CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Add custom styles for logo  branding -->
+    <style>
+      :root {
+        --jade-blue: #005091;
+        --jade-yellow: #F7A900;
+      }
+      
+      /* Focus styles for form elements */
+      .focus\:ring-blue-500:focus {
+        --tw-ring-color: var(--jade-blue) !important;
+      }
+      
+      .focus\:border-blue-500:focus {
+        border-color: var(--jade-blue) !important;
+      }
+      
+      /* Override text and background colors */
+      .bg-blue-600, .hover\:bg-blue-700:hover {
+        background-color: var(--jade-blue) !important;
+      }
+      
+      .text-blue-600, .hover\:text-blue-500:hover {
+        color: var(--jade-blue) !important;
+      }
+      
+      /* Add smooth transitions for interactive elements */
+      button, a {
+        transition: all 0.2s ease-in-out;
+      }
+      
+      /* Global font styles */
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
