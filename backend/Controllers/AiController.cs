@@ -101,7 +101,7 @@ Live Context:
                     }
                 };
 
-                var url = $"={apiKey}"; 
+                var url = "https://" + "https://googleapis.com" + Uri.EscapeDataString(apiKey.Trim()); 
                 using var httpContent = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
                 var response = await _httpClient.PostAsync(url, httpContent);
                 var jsonString = await response.Content.ReadAsStringAsync();
@@ -130,5 +130,6 @@ Live Context:
         }
     }
 }
+
 
 
