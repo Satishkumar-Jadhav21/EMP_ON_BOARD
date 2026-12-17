@@ -1,4 +1,4 @@
-// NEW ALL is HERE
+﻿// NEW ALL is HERE
 
 
 import React, { useState, useEffect } from "react";
@@ -325,7 +325,7 @@ const Login = () => {
     } catch (err) {
       clearInterval(progressInterval);
       setParsingStatus("error");
-      setError(typeof err === "string" ? err : "Failed to register. Please try again.");
+      setError(typeof err === "string" ? err : (err?.response?.data?.message || err?.message || "Failed to register. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -794,3 +794,4 @@ const Login = () => {
 };
 
 export default Login;
+
