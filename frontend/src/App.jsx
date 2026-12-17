@@ -33,7 +33,6 @@ import ContactHR from './pages/Employee/ContactHR';
 
 // Components
 import ProtectedRoute from './components/ProtectedRoute';
-import AiAssistant from './components/AiAssistant';
 
 function App() {
   // Enhanced logout handler with complete cleanup
@@ -101,10 +100,10 @@ function App() {
         />
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
-      {authService.isAuthenticated() && <AiAssistant />}
     </Router>
   );
 }
 
 export default App;
+
 

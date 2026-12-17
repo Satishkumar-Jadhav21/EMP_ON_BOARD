@@ -1,3 +1,4 @@
+﻿import AiAssistant from './AiAssistant';
 import React, { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import authService from '../services/authService';
@@ -23,7 +24,10 @@ const ProtectedRoute = ({ requiredRole }) => {
   
   // Allow admin to access HR routes
   if (requiredRole === 'HR' && user.role === 'admin') {
-    return <Outlet />;
+    return <>
+      <Outlet />
+      <AiAssistant />
+    </>;
   }
   
   // If authenticated but wrong role, redirect to appropriate dashboard
@@ -32,7 +36,10 @@ const ProtectedRoute = ({ requiredRole }) => {
   }
   
   // If user has correct role, render the child routes
-  return <Outlet />;
+  return <>
+      <Outlet />
+      <AiAssistant />
+    </>;
 };
 
 export default ProtectedRoute;
