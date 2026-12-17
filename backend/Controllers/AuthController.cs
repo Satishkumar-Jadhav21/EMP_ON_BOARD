@@ -44,6 +44,87 @@ namespace EmployeeOnboarding.API.Controllers
             return Ok(new { message = "API is running", timestamp = DateTime.UtcNow });
         }
         
+                [HttpPost("login")]
+        public async Task<ActionResult<AuthResponseDto>> Login(UserLoginDto loginDto)
+        {
+            try
+            {
+                _logger.LogInformation($"Login attempt for username: {loginDto.Username}");
+                var user = await _userRepository.GetByUsernameAsync(loginDto.Username);
+                if (user == null)
+                {
+                    _logger.LogWarning($"Login failed: Username not found: {loginDto.Username}");
+                    return Unauthorized("Invalid username or password");
+                }
+
+                bool passwordValid = _authHelper.VerifyPasswordHash(loginDto.Password, user.PasswordHash, user.PasswordSalt);
+                if (!passwordValid)
+                {
+                    _logger.LogWarning($"Login failed: Invalid password for user: {loginDto.Username}");
+                    return Unauthorized("Invalid username or password");
+                }
+
+                bool isFirstLogin = !user.LastLogin.HasValue;
+                user.LastLogin = DateTime.UtcNow;
+                await _userRepository.UpdateAsync(user);
+
+                if (isFirstLogin && user.Role == "Employee")
+                {
+                    try
+                    {
+                        var employee = await _employeeRepository.GetByUserIdAsync(user.Id);
+                        if (employee != null)
+                        {
+                            var hrUsers = await _userRepository.GetUsersByRoleAsync("HR");
+                            if (hrUsers.Any())
+                            {
+                                var hrUser = hrUsers.First();
+                                var hrEmployee = await _employeeRepository.GetByUserIdAsync(hrUser.Id);
+                                if (hrEmployee != null)
+                                {
+                                    var newTask = new OnboardingTask
+                                    {
+                                        Title = $"Permission Request: {employee.FirstName} {employee.LastName}",
+                                        Description = $"New employee {employee.FirstName} {employee.LastName} ({employee.Position}, {employee.Department}) has logged in for the first time and needs permission review.",
+                                        Category = "Permissions",
+                                        Priority = 2,
+                                        DueDate = DateTime.UtcNow.AddDays(1),
+                                        Status = "Pending",
+                                        EmployeeId = hrEmployee.Id,
+                                        CreatedById = user.Id
+                                    };
+                                    await _taskRepository.AddAsync(newTask);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Error creating permission request task");
+                    }
+                }
+
+                var token = _authHelper.CreateToken(user);
+                return new AuthResponseDto
+                {
+                    Token = token,
+                    User = new UserResponseDto
+                    {
+                        Id = user.Id,
+                        Username = user.Username,
+                        Email = user.Email,
+                        Role = user.Role
+                    },
+                    Expiration = DateTime.Now.AddDays(1)
+                };
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error during login for username: {loginDto.Username}");
+                return StatusCode(500, "An error occurred during login. Please try again later.");
+            }
+        }
+
         [HttpPost("register")]
         public async Task<ActionResult<AuthResponseDto>> Register(UserRegisterDto registerDto)
         {
@@ -331,4 +412,5 @@ namespace EmployeeOnboarding.API.Controllers
         }
     }
 }
+
 
