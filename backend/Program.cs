@@ -1,4 +1,4 @@
-using EmployeeOnboarding.API.Data;
+﻿using EmployeeOnboarding.API.Data;
 using EmployeeOnboarding.API.Models;
 using EmployeeOnboarding.API.Repositories;
 using EmployeeOnboarding.API.Services;
@@ -134,8 +134,9 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-    
-    // Create and seed the database with better error handling
+}
+
+// Create and seed the database in all environments
     try
     {
         using (var scope = app.Services.CreateScope())
@@ -217,7 +218,6 @@ if (app.Environment.IsDevelopment())
         logger.LogError(ex, "An error occurred while initializing the database. Application startup will be aborted.");
         throw; // Prevent application from starting with database issues
     }
-}
 
 // Temporary code to add FileData column if it doesn't exist
 using (var scope = app.Services.CreateScope())
@@ -292,3 +292,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
