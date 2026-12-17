@@ -20,5 +20,8 @@ namespace EmployeeOnboarding.API.Models
         public required string SmtpUsername { get; set; }
         public required string SmtpPassword { get; set; }
         public bool EnableSsl { get; set; }
-    }
+    
+        public string BrevoApiKey { get; set; } = string.Empty;
 }
+}
+
