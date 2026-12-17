@@ -101,9 +101,9 @@ Live Context:
                     }
                 };
 
-                var url = "https://" + "https://googleapis.com" + Uri.EscapeDataString(apiKey.Trim()); 
+                var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + Uri.EscapeDataString(apiKey.Trim()); 
                 using var httpContent = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
-                var response = await _httpClient.PostAsync(url, httpContent);
+                var response = await _httpClient.PostAsync(endpoint, httpContent);
                 var jsonString = await response.Content.ReadAsStringAsync();
 
                 if (!response.IsSuccessStatusCode)
@@ -125,11 +125,12 @@ Live Context:
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error in AiController.Chat");
-                return StatusCode(500, new { message = "Failed to generate AI response." });
+                return StatusCode(500, new { message = $"AI Error: {ex.Message}" });
             }
         }
     }
 }
+
 
 
 
