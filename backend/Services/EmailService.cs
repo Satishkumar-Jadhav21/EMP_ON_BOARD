@@ -33,7 +33,7 @@ namespace EmployeeOnboarding.API.Services
                         <p>Welcome to our team! Your account has been successfully created in our employee onboarding system.</p>
                         <p><strong>Username:</strong> {username}</p>
                         <p style='text-align: center;'>
-                            <a href='{_emailSettings.BaseUrl}/login' style='display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;'>Login to OnBoardPro</a>
+                            <a href='{_emailSettings.BaseUrl?.Trim().TrimEnd('/')}/login' style='display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;'>Login to OnBoardPro</a>
                         </p>
                         <p>Best regards,<br>HR Team</p>
                     </div>
@@ -45,7 +45,7 @@ namespace EmployeeOnboarding.API.Services
 
         public async Task SendPasswordResetEmailAsync(string email, string fullName, string token)
         {
-            var resetLink = $"{_emailSettings.BaseUrl}/reset-password?token={token}";
+            var resetLink = $"{_emailSettings.BaseUrl?.Trim().TrimEnd('/')}/reset-password?token={token}";
             var subject = "Reset Your OnBoardPro Password";
             var body = $@"
                 <html>
@@ -100,7 +100,7 @@ namespace EmployeeOnboarding.API.Services
                         Temporary Password: {tempPassword}</p>
                         <p><strong>Important:</strong> For security reasons, please change your temporary password when you first log in.</p>
                         <p style='text-align: center;'>
-                            <a href='{_emailSettings.BaseUrl}/login' style='display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;'>Login to OnBoardPro</a>
+                            <a href='{_emailSettings.BaseUrl?.Trim().TrimEnd('/')}/login' style='display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;'>Login to OnBoardPro</a>
                         </p>
                         <p>Best regards,<br>HR Team</p>
                     </div>
@@ -152,3 +152,4 @@ namespace EmployeeOnboarding.API.Services
         }
     }
 }
+
