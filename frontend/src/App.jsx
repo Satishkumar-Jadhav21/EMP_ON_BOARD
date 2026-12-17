@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import authService from './services/authService';
 import { ToastContainer } from 'react-toastify';
@@ -33,6 +33,7 @@ import ContactHR from './pages/Employee/ContactHR';
 
 // Components
 import ProtectedRoute from './components/ProtectedRoute';
+import AiAssistant from './components/AiAssistant';
 
 function App() {
   // Enhanced logout handler with complete cleanup
@@ -100,8 +101,10 @@ function App() {
         />
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
+      {authService.isAuthenticated() && <AiAssistant />}
     </Router>
   );
 }
 
 export default App;
+
