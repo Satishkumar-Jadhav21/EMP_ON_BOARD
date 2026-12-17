@@ -324,8 +324,28 @@ const Login = () => {
       }, 2000);
     } catch (err) {
       clearInterval(progressInterval);
-      setParsingStatus("error");
-      setError(typeof err === "string" ? err : (err?.response?.data?.message || err?.message || "Failed to register. Please try again."));
+      const backendMsg =
+        typeof err === "string"
+          ? err
+          : err?.response?.data?.message || err?.message || "Failed to register. Please try again.";
+      const lowerMsg = backendMsg.toLowerCase();
+
+      if (lowerMsg.includes("please fix validation errors") || lowerMsg.includes("please upload your resume")) {
+        setParsingStatus("");
+        setError("");
+      } else if (lowerMsg.includes("email")) {
+        setParsingStatus("");
+        setErrorFor("email", backendMsg);
+        setError("");
+      } else if (lowerMsg.includes("username")) {
+        setParsingStatus("");
+        setErrorFor("firstName", "An account with this name already exists.");
+        setErrorFor("lastName", "Try a different first/last name.");
+        setError("");
+      } else {
+        setParsingStatus("error");
+        setError(backendMsg);
+      }
     } finally {
       setLoading(false);
     }
@@ -794,4 +814,5 @@ const Login = () => {
 };
 
 export default Login;
+
 
