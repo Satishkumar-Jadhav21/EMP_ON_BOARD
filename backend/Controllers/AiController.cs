@@ -101,7 +101,7 @@ Live Context:
                     }
                 };
 
-                var url = $"{geminiHost}/{geminiPath}?key={apiKey}";
+                var url = $"={apiKey}"; 
                 using var httpContent = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
                 var response = await _httpClient.PostAsync(url, httpContent);
                 var jsonString = await response.Content.ReadAsStringAsync();
@@ -130,3 +130,4 @@ Live Context:
         }
     }
 }
+
