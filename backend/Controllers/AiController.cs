@@ -101,7 +101,7 @@ Live Context:
                     }
                 };
 
-                var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + Uri.EscapeDataString(apiKey.Trim()); 
+                var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + Uri.EscapeDataString(apiKey.Trim()); 
                 using var httpContent = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json");
                 var response = await _httpClient.PostAsync(endpoint, httpContent);
                 var jsonString = await response.Content.ReadAsStringAsync();
@@ -130,6 +130,7 @@ Live Context:
         }
     }
 }
+
 
 
 
